@@ -416,7 +416,7 @@ Proprietary. All rights reserved.
 
 ## Contact & Attribution
 
-**Development Team:** FVI Nexus Project  
+**Developer:** Mary Lavanitha Sunder 
 **Repository:** https://github.com/lavanitha/FVI-NEXUS  
 **Documentation:** Comprehensive inline code documentation and module docstrings
 
