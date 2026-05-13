@@ -275,7 +275,7 @@ def run_dashboard() -> None:
             )
 
     elif nav == "FVI & Environmental Drivers":
-        st.subheader("Chapter 6 · FVI composition & environmental drivers")
+        st.subheader("FVI Composition & Environmental Drivers")
         t1, t2, t3, t4 = st.tabs(["NDVI / LST", "NDVI vs FVI", "FVI thresholds", "Annual FVI signal"])
         with t1:
             st.plotly_chart(plotly_charts.fig_ndvi_lst_comparison(ctx.monthly), use_container_width=True)
@@ -289,7 +289,7 @@ def run_dashboard() -> None:
         st.markdown(narr["vitality"])
 
     elif nav == "Classification Performance":
-        st.subheader("Chapter 6 · Classification performance (RF + XGBoost)")
+        st.subheader("Classification Performance")
         rf_e, xb_e = ctx.rf_eval, ctx.xgb_eval
         m1, m2, m3, m4 = st.columns(4)
         with m1:
@@ -345,7 +345,7 @@ def run_dashboard() -> None:
         st.markdown(narr["ml"])
 
     elif nav == "Ecological Clustering":
-        st.subheader("Chapter 6 · Clustering analysis & ecological zone discovery")
+        st.subheader("Clustering Analysis & Ecological Zone Discovery")
         cr = ctx.clusters
         st.plotly_chart(
             plotly_charts.fig_ecological_clusters(cr.xy, cr.labels, title="Clustering map (PCA-2 embedding)"),
@@ -364,7 +364,7 @@ def run_dashboard() -> None:
         st.markdown(narr["cluster"])
 
     elif nav == "Temporal Forecasting":
-        st.subheader("Chapter 6 · Temporal prediction & ecological risk projection")
+        st.subheader("Temporal Prediction & Ecological Risk Projection")
         st.plotly_chart(plotly_charts.fig_forecast_fan_chart(ctx.monthly, future_ci), use_container_width=True)
         st.plotly_chart(
             plotly_charts.fig_forecast_baseline_comparison(ctx.monthly, ctx.future_baseline, ctx.future),
@@ -374,11 +374,11 @@ def run_dashboard() -> None:
         st.markdown(narr["forecast"])
 
     elif nav == "Spatial Intelligence":
-        st.subheader("Chapter 6 · FVI spatial distribution & risk overlays")
+        st.subheader("FVI Spatial Distribution & Risk Overlays")
         lat_c, lon_c, vit, _meta = build_smoothed_vitality_matrix(ctx.region, d["mean_fvi"])
         st.plotly_chart(
             plotly_charts.fig_vitality_surface_heatmap(
-                lat_c, lon_c, vit, colorscale=list(ctx.profile.get("map_palette") or []), title="Figure 6.3 — FVI spatial distribution (interpolated)"
+                lat_c, lon_c, vit, colorscale=list(ctx.profile.get("map_palette") or []), title="FVI Spatial Distribution (Interpolated)"
             ),
             use_container_width=True,
         )
